@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login dan Registrasi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .link-group {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .link-group a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .link-group a:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Styling untuk pesan error/success */
+        .message {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .error { background-color: #ffdddd; color: #d8000c; }
+        .success { background-color: #ddffdd; color: #4f8a10; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <!-- === FORM LOGIN === -->
+        <div id="login-form">
+            <h2>Masuk Akun</h2>
+            
+            <!-- Tempat menampilkan pesan error login -->
+            <div id="login-message"></div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Masukkan Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Masukkan Password" required>
+                </div>
+                <button type="submit" class="btn-submit">LOGIN</button>
+            </form>
+
+            <div class="link-group">
+                <p>Belum punya akun? <a onclick="showRegister()">Daftar di sini</a></p>
+            </div>
+        </div>
+
+        <!-- === FORM REGISTRASI === -->
+        <div id="register-form" class="hidden">
+            <h2>Daftar Baru</h2>
+            
+            <!-- Tempat menampilkan pesan sukses/gagal registrasi -->
+            <div id="register-message"></div>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <label for="reg-name">Nama Lengkap</label>
+                    <input type="text" id="reg-name" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="example@mail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-submit">REGISTRASI</button>
+            </form>
+
+            <div class="link-group">
+                <p>Sudah punya akun? <a onclick="showLogin()">Masuk di sini</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi untuk pindah ke halaman Registrasi
+        function showRegister() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+            clearMessages();
+        }
+
+        // Fungsi untuk pindah ke halaman Login
+        function showLogin() {
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+            clearMessages();
+        }
+
+        // Fungsi untuk membersihkan pesan error
+        function clearMessages() {
+            document.getElementById('login-message').innerHTML = '';
+            document.getElementById('register-message').innerHTML = '';
+        }
+
+        // === FUNGSI REGISTRASI (Menyimpan ke LocalStorage) ===
+        function handleRegister(event) {
+            event.preventDefault(); // Mencegah form reload halaman
+
+            // 1. Ambil nilai dari input
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+
+            // 2. Cek apakah username sudah terdaftar
+            const storedUser = localStorage.getItem('user_' + username);
+
+            if (storedUser) {
+                // Jika username sudah ada
+                showMessage('register-message', 'Username sudah digunakan!', 'error');
+            } else {
+                // 3. Jika belum, simpan data ke LocalStorage
+                const userData = {
+                    username: username,
+                    password: password,
+                    name: name,
+                    email: email
+                };
+                
+                // Simpan dalam format JSON
+                localStorage.setItem('user_' + username, JSON.stringify(userData));
+                
+                // Tampilkan pesan sukses
+                showMessage('register-message', 'Registrasi berhasil! Silakan login.', 'success');
+                
+                // Reset form
+                document.querySelector('#register-form form').reset();
+                
+                // Auto switch ke login setelah 1.5 detik
+                setTimeout(() => {
+                    showLogin();
+                }, 1500);
+            }
+        }
+
+        // === FUNGSI LOGIN (Cek data di LocalStorage) ===
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const loginUser = document.getElementById('login-username').value;
+            const loginPass = document.getElementById('login-password').value;
+
+            // 1. Ambil data user dari LocalStorage berdasarkan username
+            const storedData = localStorage.getItem('user_' + loginUser);
+
+            if (storedData) {
+                // 2. Parse data JSON
+                const userData = JSON.parse(storedData);
+
+                // 3. Cek password
+                if (userData.password === loginPass) {
+                    showMessage('login-message', 'Login berhasil! Halo, ' + userData.name, 'success');
+                    // Di sini biasanya lanjut ke halaman dashboard
+                } else {
+                    showMessage('login-message', 'Password salah!', 'error');
+                }
+            } else {
+                showMessage('login-message', 'Username tidak ditemukan!', 'error');
+            }
+        }
+
+        // Fungsi menampilkan pesan (sukses/error)
+        function showMessage(elementId, text, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '<div class="message ' + type + '">' + text + '</div>';
+        }
+    </script>
+
+</body>
+</html>

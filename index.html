@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login dan Registrasi</title>
+    <style>
+        /* Pengaturan Dasar Halaman */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Kotak Utama (Container) menggunakan DIV */
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        /* Judul Form */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Pengaturan Input Field */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+
+        /* Tombol Submit */
+        .btn-submit {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        /* Pengaturan Hyperlink */
+        .link-group {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .link-group a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .link-group a:hover {
+            text-decoration: underline;
+        }
+
+        /* Class untuk menyembunyikan elemen */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Container Utama -->
+    <div class="form-container">
+        
+        <!-- === FORM LOGIN === -->
+        <div id="login-form">
+            <h2>Masuk Akun</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Masukkan Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Masukkan Password" required>
+                </div>
+                <button type="submit" class="btn-submit">LOGIN</button>
+            </form>
+
+            <div class="link-group">
+                <p>Belum punya akun? <a onclick="showRegister()">Daftar di sini</a></p>
+            </div>
+        </div>
+
+        <!-- === FORM REGISTRASI ( disembunyikan awalnya ) === -->
+        <div id="register-form" class="hidden">
+            <h2>Daftar Baru</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label for="reg-name">Nama Lengkap</label>
+                    <input type="text" id="reg-name" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="example@mail.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-submit">REGISTRASI</button>
+            </form>
+
+            <div class="link-group">
+                <p>Sudah punya akun? <a onclick="showLogin()">Masuk di sini</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script untuk mengatur tampilan -->
+    <script>
+        function showRegister() {
+            // Menyembunyikan form login, menampilkan form registrasi
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            // Menyembunyikan form registrasi, menampilkan form login
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
